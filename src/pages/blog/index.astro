@@ -37,10 +37,10 @@ const otherPosts = posts.length > 1 ? posts.slice(1) : [];
               <a href={`/blog/${featuredPost.id}`}>{featuredPost.data.title}</a>
             </h2>
             <p class="featured-post-desc">{featuredPost.data.description}</p>
-            <div class="chip-row" style="margin-top: 1rem;">
-              {featuredPost.data.tags.map((t) => <span class="chip">{t}</span>)}
-            </div>
-            <div style="margin-top: 1.5rem;">
+            <div class="featured-post-foot">
+              <div class="chip-row">
+                {featuredPost.data.tags.map((t) => <span class="chip">{t}</span>)}
+              </div>
               <a href={`/blog/${featuredPost.id}`} class="btn btn-primary btn-sm">
                 Read the post <Icon name="arrow" size={14} />
               </a>
@@ -79,9 +79,9 @@ const otherPosts = posts.length > 1 ? posts.slice(1) : [];
   .featured-post-card {
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: var(--radius-xl);
-    padding: clamp(1.8rem, 4vw, 3rem);
-    box-shadow: var(--shadow);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem 1.6rem;
+    box-shadow: var(--shadow-sm);
     transition: all var(--transition);
   }
   .featured-post-card:hover {
@@ -95,7 +95,7 @@ const otherPosts = posts.length > 1 ? posts.slice(1) : [];
     font-family: var(--font-mono);
     font-size: 0.8rem;
     color: var(--text-tertiary);
-    margin-bottom: 1rem;
+    margin-bottom: .6rem;
     flex-wrap: wrap;
   }
   .featured-badge {
@@ -109,9 +109,9 @@ const otherPosts = posts.length > 1 ? posts.slice(1) : [];
     letter-spacing: 0.05em;
   }
   .featured-post-title {
-    font-size: clamp(2rem, 4.5vw, 3rem);
-    line-height: 1.15;
-    margin-bottom: 0.8rem;
+    font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
   }
   .featured-post-title a {
     color: var(--text);
@@ -120,9 +120,17 @@ const otherPosts = posts.length > 1 ? posts.slice(1) : [];
     color: var(--primary);
   }
   .featured-post-desc {
-    font-size: 1.15rem;
+    font-size: 1rem;
     color: var(--text-secondary);
-    max-width: 65ch;
-    line-height: 1.6;
+    line-height: 1.55;
   }
+  .featured-post-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .featured-post-foot .btn { flex-shrink: 0; }
 </style>

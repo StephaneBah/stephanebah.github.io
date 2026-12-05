@@ -16,7 +16,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { data } = entry;
-const statusClass = data.status === 'Déployé' ? 'status-live' : data.status === 'Vainqueur' ? 'status-win' : 'status-done';
+const statusClass = data.status === 'Deployed' ? 'status-live' : data.status === 'Winner' ? 'status-win' : 'status-done';
 ---
 <Base title={data.title} description={data.description} image={data.cover ?? '/assets/img/image.jpeg'} type="article">
   <article class="article container">

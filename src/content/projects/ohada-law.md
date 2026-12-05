@@ -1,35 +1,35 @@
 ---
-title: "OHADA Law : système de questions-réponses juridique par RAG"
-description: "Système de question-réponse juridique sur le droit OHADA, propulsé par retrieval-augmented generation. Vainqueur de la compétition LLMs for OHADA Law Innovation (Force-N · Zindi Africa)."
+title: "OHADA Law: Legal Question Answering with RAG"
+description: "Legal question-answering system on OHADA law, powered by retrieval-augmented generation. Winner of the LLMs for OHADA Law Innovation competition (Force-N · Zindi Africa)."
 date: 2025-05-15
 category: nlp
 tags: ["Python", "LLM", "RAG", "NLP", "LangChain", "Zindi"]
 github: "https://github.com/StephaneBah"
-status: "Vainqueur"
+status: "Winner"
 featured: true
 ---
 
-## Aperçu
+## Overview
 
-Système de **question-réponse juridique** appliqué au droit OHADA (Organisation pour l'Harmonisation en Afrique du Droit des Affaires), développé lors d'un hackathon à l'issue d'un programme de formation en IA & NLP.
+A **legal question-answering** system applied to OHADA law (Organisation for the Harmonisation of Business Law in Africa), built during a hackathon that concluded an AI & NLP training programme.
 
-> **Projet vainqueur** de la compétition *LLMs for OHADA Law Innovation* organisée par Force-N (Sénégal) et Zindi Africa, 2025.
+> **Winning project** of the *LLMs for OHADA Law Innovation* competition organised by Force-N (Senegal) and Zindi Africa, 2025.
 
-## Le problème
+## The Problem
 
-Le droit OHADA est dense, technique et difficile d'accès pour les non-spécialistes. Permettre de poser une question en langage naturel et d'obtenir une réponse fiable, ancrée dans les textes officiels, représente un gain de temps majeur pour juristes et entreprises.
+OHADA law is dense, technical and hard for non-specialists to access. Being able to ask a question in natural language and get a reliable answer grounded in the official texts saves lawyers and businesses a great deal of time.
 
-## Approche : retrieval-augmented generation
+## Approach: Retrieval-Augmented Generation
 
-- **Indexation** des textes juridiques OHADA en base vectorielle
-- **Retrieval** des passages pertinents à chaque question (recherche sémantique)
-- **Génération** de réponses par un LLM, contraint aux sources récupérées pour limiter les hallucinations
-- **Citations** des articles sources pour garantir la traçabilité
+- **Indexing** OHADA legal texts in a vector database
+- **Retrieving** the relevant passages for each question (semantic search)
+- **Generating** answers with an LLM, constrained to the retrieved sources to limit hallucinations
+- **Citing** the source articles to ensure traceability
 
 ## Stack
 
-Python · LLMs · RAG · LangChain · Bases vectorielles
+Python · LLMs · RAG · LangChain · Vector databases
 
 ## Impact
 
-Le NLP juridique francophone africain reste un domaine quasi-vierge. Ce projet démontre qu'une approche RAG bien conçue peut rendre un corpus juridique complexe réellement consultable.
+French-language African legal NLP remains almost unexplored. This project shows that a well-designed RAG approach can make a complex legal corpus truly searchable.

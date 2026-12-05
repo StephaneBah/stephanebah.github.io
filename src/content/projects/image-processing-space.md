@@ -1,21 +1,20 @@
 ---
-title: "Image Processing : Application de traitements d'images sur Hugging Face"
-description: "Application web interactive (Gradio Space) effectuant diverses opérations de traitement d'images : filtres (Gaussien, Moyen), binarisation, redimensionnement, rotation et opérations morphologiques."
+title: "Image Processing: An Image Processing App on Hugging Face"
+description: "Interactive web app (Gradio Space) performing various image processing operations: filters (Gaussian, mean), binarisation, resizing, rotation and morphological operations."
 date: 2024-10-12
 category: cv
 tags: ["Python", "Computer Vision", "Gradio", "HuggingFace", "Image Processing", "OpenCV"]
 demo: "https://huggingface.co/spaces/StephaneBah/Image_Processing"
-status: "Déployé"
 draft: true
 ---
 
-## Aperçu
+## Overview
 
-Espace Hugging Face (*Gradio Space*) dédié à la démonstration interactive des opérations fondamentales de traitement d'images et de vision par ordinateur.
+A Hugging Face Space (*Gradio Space*) for interactive demonstrations of fundamental image processing and computer vision operations.
 
-## Fonctionnalités
+## Features
 
-- Filtres de lissage et de débruitage : filtres Gaussien, Filtre Moyen.
-- Traitements de binarisation et de seuillage.
-- Transformations géométriques : redimensionnement, rotation.
-- Morphologie mathématique : dilatation, érosion.
+- Smoothing and denoising filters: Gaussian filter, mean filter.
+- Binarisation and thresholding.
+- Geometric transformations: resizing, rotation.
+- Mathematical morphology: dilation, erosion.

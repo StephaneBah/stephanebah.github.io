@@ -1,0 +1,159 @@
+---
+import Icon from './Icon.astro';
+
+interface Props { showHeading?: boolean; }
+const { showHeading = true } = Astro.props;
+
+// Add new papers at the top of this list.
+const publications = [
+  {
+    month: 'Oct 2026',
+    status: 'Accepted',
+    title: 'Accent-Aware Automatic Speech Recognition for Medical Documentation in African Telemedicine: From Dataset Creation to an Automatic Medical Documentation System',
+    authors: 'Stéphane AHOLOU-BAH',
+    venue: 'ICAAD 2026',
+    venueFull: 'International Conference on AI Across Disciplines',
+    details: 'Health Sciences track · Oral presentation · Konya, Türkiye',
+    summary:
+      'Speech recognition trained on Western speech transcribes African-accented French and medical terms poorly. We release AfroRadVoice-FR, the first open corpus of African-accented French medical dictation (562 radiology recordings, 4.54 h, 26 voices), and adapt Whisper-Small with LoRA (accent in the first encoder blocks, vocabulary in the decoder, 7% of parameters trained). The model reaches 20.93% WER against 79.12% for Whisper-Small and 120.41% for Whisper-Large-v3, and powers a clinician-validated documentation workflow.',
+    tags: ['ASR', 'Whisper', 'LoRA', 'African French', 'Telemedicine'],
+    pdf: '/assets/papers/ICAAD26_AHOLOU-BAH_Accent-Aware-ASR.pdf',
+  },
+];
+---
+<section class="container section" id="publications" style={showHeading ? 'padding-top: 1rem; padding-bottom: 3.5rem;' : 'padding-top: 2rem; padding-bottom: 4rem;'}>
+  {showHeading && (
+    <div style="margin-bottom: 1.8rem;">
+      <p class="eyebrow">Research</p>
+      <h2 class="section-title">Publications</h2>
+    </div>
+  )}
+
+  <div class="pub-list">
+    {publications.map((p, i) => (
+      <article class="pub-card">
+        <div class="pub-meta">
+          <span class="pub-status">{p.status}</span>
+          <span>{p.venue}</span>
+          <span>· {p.month}</span>
+        </div>
+        <h3 class="pub-title">{p.title}</h3>
+        <p class="pub-venue"><strong>{p.authors}</strong> · <em>{p.venueFull}</em> · {p.details}</p>
+        <p class="pub-summary">{p.summary}</p>
+
+        <div class="pub-foot">
+          <div class="chip-row">{p.tags.map((t) => <span class="chip">{t}</span>)}</div>
+          <div class="pub-actions">
+            <button type="button" class="btn btn-primary btn-sm pub-toggle" aria-expanded="false" aria-controls={`pub-viewer-${i}`}>
+              <Icon name="cv" size={14} /> <span>Read paper</span>
+            </button>
+            <a class="btn btn-outline btn-sm" href={p.pdf} target="_blank" rel="noopener"><Icon name="external" size={14} /> PDF</a>
+            <a class="btn btn-outline btn-sm" href={p.pdf} download>Download</a>
+          </div>
+        </div>
+
+        <div class="pub-viewer" id={`pub-viewer-${i}`} hidden data-src={p.pdf} data-title={p.title}></div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .pub-list { display: flex; flex-direction: column; gap: 1rem; }
+  .pub-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem 1.6rem;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition);
+  }
+  .pub-card:hover { border-color: var(--primary); box-shadow: var(--shadow); }
+  .pub-meta {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: .8rem;
+    color: var(--text-tertiary);
+    margin-bottom: .6rem;
+  }
+  .pub-status {
+    font-size: .72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--green);
+    background: var(--green-bg);
+    padding: .2rem .6rem;
+    border-radius: 999px;
+  }
+  .pub-title {
+    font-size: clamp(1.35rem, 2.3vw, 1.65rem);
+    line-height: 1.25;
+    margin: 0 0 .45rem;
+  }
+  .pub-venue {
+    font-size: .88rem;
+    color: var(--text-tertiary);
+    margin: 0;
+  }
+  .pub-venue strong, .pub-venue em { color: var(--text-secondary); }
+  .pub-summary {
+    font-size: .95rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    margin: .6rem 0 0;
+  }
+  .pub-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .pub-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .pub-actions .btn { display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; }
+  .pub-viewer {
+    margin-top: 1rem;
+    height: min(85vh, 1000px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg-subtle);
+  }
+  .pub-viewer[hidden] { display: none; }
+  .pub-viewer :global(.pub-fallback) { padding: 1.5rem; color: var(--text-secondary); }
+  @media (max-width: 640px) {
+    .pub-card { padding: 1.2rem; }
+    .pub-viewer { height: 70vh; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.pub-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const viewer = document.getElementById(btn.getAttribute('aria-controls') ?? '');
+      if (!viewer) return;
+      // Load the PDF lazily, on first open only.
+      if (!viewer.firstElementChild) {
+        const src = viewer.dataset.src ?? '';
+        const obj = document.createElement('object');
+        obj.type = 'application/pdf';
+        obj.data = `${src}#view=FitH`;
+        obj.title = viewer.dataset.title ?? 'Paper';
+        obj.width = '100%';
+        obj.height = '100%';
+        obj.innerHTML = `<p class="pub-fallback">Your browser can't display the PDF inline. <a href="${src}" target="_blank" rel="noopener">Open it here</a>.</p>`;
+        viewer.appendChild(obj);
+      }
+      const open = viewer.hidden;
+      viewer.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      const label = btn.querySelector('span');
+      if (label) label.textContent = open ? 'Hide paper' : 'Read paper';
+    });
+  });
+</script>

@@ -1,33 +1,32 @@
 ---
-title: "Système automatisé de planification d'examens"
-description: "Génération automatique de calendriers d'examens universitaires par programmation par contraintes, avec assignation optimale des salles sous contraintes de capacité et d'emploi du temps."
+title: "Automated Exam Scheduling System"
+description: "Automatic generation of university exam timetables with constraint programming, with optimal room assignment under capacity and schedule constraints."
 date: 2024-12-01
 category: opt
-tags: ["Python", "Constraint Programming", "Optimisation", "Recherche Opérationnelle"]
+tags: ["Python", "Constraint Programming", "Optimisation", "Operations Research"]
 github: "https://github.com/Ynvers/Planification_exams"
-status: "Terminé"
 ---
 
-## Aperçu
+## Overview
 
-Système automatisé de planification d'examens universitaires reposant sur la **programmation par contraintes**, conçu pour optimiser les calendriers d'examens d'une université.
+An automated university exam scheduling system based on **constraint programming**, designed to optimise a university's exam timetables.
 
-## Le problème
+## The Problem
 
-Établir un calendrier d'examens manuellement est long et source d'erreurs : conflits d'horaires pour les étudiants, salles surchargées, examens trop rapprochés. L'enjeu est de produire automatiquement un planning **valide et optimisé**.
+Building an exam timetable by hand is slow and error-prone: schedule conflicts for students, overcrowded rooms, exams too close together. The challenge is to automatically produce a **valid and optimised** schedule.
 
-## Approche : programmation par contraintes
+## Approach: Constraint Programming
 
-La solution assigne efficacement les examens aux salles disponibles tout en respectant les contraintes clés :
+The solution efficiently assigns exams to available rooms while respecting the key constraints:
 
-- **Capacité des salles** : ne jamais dépasser le nombre de places
-- **Emplois du temps des étudiants** : aucun conflit (deux examens simultanés)
-- **Temps entre examens** : espacement suffisant pour les étudiants
+- **Room capacity**: never exceed the number of seats
+- **Student timetables**: no conflicts (two exams at the same time)
+- **Time between exams**: enough spacing for students
 
 ## Stack
 
-Python · Programmation par contraintes · Recherche opérationnelle
+Python · Constraint Programming · Operations Research
 
 ## Impact
 
-Ce type d'outil est directement applicable à l'IFRI-UAC et à d'autres institutions, en remplaçant un processus manuel de plusieurs jours par une génération automatique en quelques instants.
+This kind of tool applies directly to IFRI-UAC and other institutions, replacing a manual process that takes several days with automatic generation in moments.

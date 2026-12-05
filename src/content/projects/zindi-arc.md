@@ -1,38 +1,37 @@
 ---
-title: "Zindi ARC Challenge : raisonnement abstrait par LLMs"
-description: "Compétition de recherche IA sur l'Abstraction and Reasoning Corpus (ARC). Inférence transductive via LLMs générant et exécutant du code par instance. Score de 0,30 sur le test privé."
+title: "Zindi ARC Challenge: Abstract Reasoning with LLMs"
+description: "AI research competition on the Abstraction and Reasoning Corpus (ARC). Transductive inference with LLMs generating and executing per-instance code. Score of 0.30 on the private test set."
 date: 2025-03-01
 category: nlp
 tags: ["Python", "LLMs", "Reasoning", "Code Generation", "Zindi"]
 github: "https://github.com/StephaneBah"
 demo: "https://zindi.africa"
-status: "Compétition"
 ---
 
-## Aperçu
+## Overview
 
-Participation au **Hackathon Zindi – ARC Challenge Africa**, une compétition de recherche en IA centrée sur l'**Abstraction and Reasoning Corpus (ARC)** : un benchmark notoirement difficile, conçu pour mesurer le raisonnement abstrait plutôt que la mémorisation.
+Participation in the **Zindi ARC Challenge Africa** hackathon, an AI research competition centred on the **Abstraction and Reasoning Corpus (ARC)**: a notoriously hard benchmark designed to measure abstract reasoning rather than memorisation.
 
-## Le problème ARC
+## The ARC Problem
 
-Chaque tâche présente des exemples d'entrée/sortie sous forme de grilles colorées. Le système doit **inférer la règle de transformation** et l'appliquer à une nouvelle entrée. Les règles changent à chaque tâche : il faut raisonner, pas mémoriser.
+Each task shows input/output examples as coloured grids. The system must **infer the transformation rule** and apply it to a new input. The rules change from task to task: you have to reason, not memorise.
 
-## Approche
+## Approach
 
-Exploration de méthodes d'**inférence transductive** en s'appuyant sur des **LLMs** pour générer et exécuter des solutions sous forme de **code exact**, propres à chaque instance de problème :
+Exploring **transductive inference** methods that rely on **LLMs** to generate and execute solutions as **exact code**, specific to each problem instance:
 
-- Représentation des grilles et injection des exemples dans le contexte
-- Génération de code Python candidat par le LLM
-- Exécution et validation des solutions sur les exemples d'entraînement
+- Representing the grids and injecting the examples into the context
+- Generating candidate Python code with the LLM
+- Executing and validating the solutions on the training examples
 
-## Résultat
+## Result
 
-Score de **0,30** d'accuracy sur le jeu de test privé Zindi.
+**0.30** accuracy on the Zindi private test set.
 
 ## Stack
 
-Python · LLMs · Génération de code
+Python · LLMs · Code generation
 
-## Enseignement
+## Takeaway
 
-Le challenge a mis en lumière les limites des LLMs sur le raisonnement symbolique pur, et l'intérêt des approches hybrides « génération + exécution de code » pour les contourner.
+The challenge highlighted the limits of LLMs on pure symbolic reasoning, and the value of hybrid "generate + execute code" approaches to work around them.

@@ -1,44 +1,43 @@
 ---
-title: "MedVoice : Whisper fine-tuné pour le français africain médical"
-description: "Adaptation de Whisper Small à l'accent africain du français en radiologie. WER réduit de 109,6 % à 20 % (+75 %), avec la constitution du premier dataset open-source du français africain médical."
+title: "MedVoice: Whisper Fine-Tuned for African-Accented Medical French"
+description: "Adapting Whisper Small to African-accented French in radiology. WER reduced from 109.6% to 20% (+75%), along with the first open-source dataset of African-accented medical French."
 date: 2025-09-01
 category: speech
 tags: ["Python", "Whisper", "ASR", "PyTorch", "Healthcare", "Open Source"]
 cover: "/assets/img/MedVoice_Interface.png"
 github: "https://github.com/StephaneBah/medvoice_ai"
-status: "Déployé"
 featured: true
 ---
 
-## Aperçu
+## Overview
 
-MedVoice est un projet de reconnaissance vocale (ASR) ciblant un angle mort des technologies existantes : **l'accent africain du français dans le domaine médical**. J'ai adapté le modèle **Whisper Small** à des comptes-rendus de radiologie pour en faire un outil de transcription réellement utilisable par les praticiens.
+MedVoice is an automatic speech recognition (ASR) project targeting a blind spot of existing technologies: **African-accented French in the medical domain**. I adapted the **Whisper Small** model to radiology reports to turn it into a transcription tool that practitioners can actually use.
 
-## Une contribution open source
+## An Open-Source Contribution
 
-Au-delà du modèle, le projet a permis la constitution du [premier dataset open-source du français africain](https://huggingface.co/datasets/StephaneBah/Africa_Radiology_FR) destiné aux technologies de reconnaissance vocale dans le domaine médical : une ressource quasi inexistante jusqu'alors.
+Beyond the model, the project produced the [first open-source dataset of African-accented French](https://huggingface.co/datasets/StephaneBah/Africa_Radiology_FR) for speech recognition in the medical domain: a resource that was almost non-existent until now.
 
-Ce travail constitue également le sujet de mon [Mémoire de Licence](https://www.dropbox.com/scl/fi/1c9ajjst86k4iq3728dkd/M-moire_Licence_St-phane_AHOLOU-BAH_16_04_2026.pdf?rlkey=h6gzq04vl7te97otph4qyqhrq&st=cp1a8v8g&dl=0).
+This work is also the subject of my [Bachelor's thesis](https://www.dropbox.com/scl/fi/1c9ajjst86k4iq3728dkd/M-moire_Licence_St-phane_AHOLOU-BAH_16_04_2026.pdf?rlkey=h6gzq04vl7te97otph4qyqhrq&st=cp1a8v8g&dl=0).
 
-## Résultat clé
+## Key Result
 
-| Métrique | Avant | Après |
+| Metric | Before | After |
 |---|---|---|
-| Word Error Rate (WER) | 109,6 % | **20 %** |
+| Word Error Rate (WER) | 109.6% | **20%** |
 
-Soit une **amélioration de 75 %** de la précision de transcription sur notre échantillon de test.
+That is a **75% improvement** in transcription accuracy on our test sample.
 
-## Approche technique
+## Technical Approach
 
-- Constitution et nettoyage d'un corpus audio + transcriptions (radiologie)
-- Fine-tuning de `whisper-small` sur le domaine et l'accent cibles
-- Évaluation par WER sur un jeu de test représentatif
-- Intégration dans une application de transcription médicale (MedVoice)
+- Building and cleaning an audio + transcript corpus (radiology)
+- Fine-tuning `whisper-small` on the target domain and accent
+- WER evaluation on a representative test set
+- Integration into a medical transcription application (MedVoice)
 
 ## Stack
 
 Python · HuggingFace Transformers · Whisper · PyTorch
 
-## Contexte
+## Context
 
-Projet mené dans la continuité de mon stage d'ingénierie IA chez **AdjibolaTech**, autour de solutions de télémédecine basées sur l'IA.
+A project carried out as a continuation of my AI engineering internship at **AdjibolaTech**, working on AI-based telemedicine solutions.

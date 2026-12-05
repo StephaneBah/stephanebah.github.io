@@ -1,35 +1,34 @@
 ---
-title: "AI4CKD : prédiction des stades de la maladie rénale chronique"
-description: "Modèle de machine learning prédisant les stades de la maladie rénale chronique à partir de données cliniques et démographiques, en collaboration avec le CNHU-HKM (Bénin)."
+title: "AI4CKD: Predicting Chronic Kidney Disease Stages"
+description: "Machine learning model predicting chronic kidney disease stages from clinical and demographic data, in collaboration with CNHU-HKM (Benin)."
 date: 2025-05-01
 category: ml
 tags: ["Python", "Scikit-learn", "Random Forest", "SVM", "Healthcare"]
 cover: "/assets/img/capture_AI4CKD_project.png"
 github: "https://github.com/StephaneBah/AI4CKD"
 demo: "https://ai4ckd-frontend.onrender.com"
-status: "Déployé"
 featured: true
 ---
 
-## Aperçu
+## Overview
 
-Dans le cadre du hackathon **AI4CKD**, nous avons développé un modèle de machine learning pour prédire les stades de la maladie rénale chronique (CKD) à partir de données cliniques et démographiques recueillies **avant les résultats des examens de laboratoire**. L'objectif : soutenir le diagnostic précoce et améliorer la prise en charge des patients. Consulez le [Dossier / Rapport du projet](https://drive.google.com/drive/folders/1Dypyzuf7-goThv3wdRbRMvCdjSUPxpay?usp=drive_link).
+As part of the **AI4CKD** hackathon, we built a machine learning model that predicts chronic kidney disease (CKD) stages from clinical and demographic data collected **before laboratory test results are available**. The goal: support early diagnosis and improve patient care. See the [project folder / report](https://drive.google.com/drive/folders/1Dypyzuf7-goThv3wdRbRMvCdjSUPxpay?usp=drive_link).
 
-## Données
+## Data
 
-Le jeu de données a été fourni par le **CNHU-HKM (Bénin)** en collaboration avec l'initiative AI4CKD : un contexte réel de données médicales africaines, encore rares dans la recherche.
+The dataset was provided by **CNHU-HKM (Benin)** in collaboration with the AI4CKD initiative: a real-world African medical data setting, still rare in research.
 
-## Approche technique
+## Technical Approach
 
-- **Prétraitement avancé** des données cliniques (valeurs manquantes, encodage, normalisation)
-- **Analyse statistique** pour identifier les variables les plus prédictives
-- **Comparaison de modèles** de classification : Random Forest, SVM, KNN
-- **Déploiement** d'une interface web pour la prédiction en conditions réelles
+- **Advanced preprocessing** of clinical data (missing values, encoding, normalisation)
+- **Statistical analysis** to identify the most predictive variables
+- **Comparison of classification models**: Random Forest, SVM, KNN
+- **Deployment** of a web interface for real-world predictions
 
 ## Stack
 
 Python · Scikit-learn · Pandas · NumPy
 
-## Enseignement clé
+## Key Takeaway
 
-En contexte médical, la collaboration avec des cliniciens et la qualité des données priment sur la complexité du modèle. L'enjeu principal a été d'extraire un signal fiable à partir de données réelles, hétérogènes et incomplètes.
+In a medical context, collaboration with clinicians and data quality matter more than model complexity. The main challenge was extracting a reliable signal from real, heterogeneous and incomplete data.
